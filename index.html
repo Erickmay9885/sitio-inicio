@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi servidor en la nube: Azure y Oracle</title>
+<style>
+:root{--fondo:#eef3f6;--tinta:#12303f;--azure:#0f6cbd;--oracle:#c74634;--linea:#c9d6de;--panel:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;line-height:1.6;color:var(--tinta);background:var(--fondo)}
+a{color:var(--azure)}
+a:focus-visible{outline:3px solid var(--oracle);outline-offset:2px}
+header,main,footer{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1.25rem;padding:1.25rem 0;font-family:system-ui,sans-serif;font-size:.95rem;border-bottom:1px solid var(--linea)}
+.hero{padding:3.5rem 0 2.5rem}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;margin:0 0 1rem;max-width:18ch}
+.hero p{max-width:55ch;font-size:1.15rem}
+.dos{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linea);background:var(--panel)}
+.dos section{padding:1.75rem}
+.dos section:first-child{border-right:1px solid var(--linea);border-top:6px solid var(--azure)}
+.dos section:last-child{border-top:6px solid var(--oracle)}
+h2{margin-top:0;font-size:1.5rem}
+h3{font-family:system-ui,sans-serif;font-size:1.1rem}
+ul{padding-left:1.1rem}
+.flujo{margin:2.5rem 0;font-family:system-ui,sans-serif}
+.flujo ol{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;padding:0}
+.flujo li{flex:1 1 9rem;background:var(--panel);border:1px solid var(--linea);padding:.75rem 1rem}
+.flujo b{display:block}
+footer{padding:2rem 1.25rem 3rem;font-family:system-ui,sans-serif;font-size:.9rem;border-top:1px solid var(--linea);margin-top:2.5rem}
+@media(max-width:700px){.dos{grid-template-columns:1fr}.dos section:first-child{border-right:0;border-bottom:1px solid var(--linea)}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#tecnicas">Características técnicas</a>
+    <a href="#flujo">Flujo de trabajo</a>
+  </nav>
+  <div class="hero" id="inicio">
+    <h1>Dos formas de publicar un sitio en la nube</h1>
+    <p>Esta página se despliega automáticamente en Azure Static Web Apps cada vez que se guarda un cambio en GitHub. Junto a ella, un servidor Node.js corre en una máquina virtual de Oracle Cloud.</p>
+  </div>
+</header>
+<main>
+  <div class="dos" id="tecnicas">
+    <section>
+      <h2>Azure Static Web Apps</h2>
+      <p>Aloja páginas estáticas desde un repositorio, con HTTPS y distribución global.</p>
+      <h3>Características técnicas</h3>
+      <ul>
+        <li>HTML y CSS, sin servidor propio</li>
+        <li>Plan gratuito</li>
+        <li>Despliegue con GitHub Actions</li>
+        <li>Certificado HTTPS incluido</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Oracle Cloud Compute VM</h2>
+      <p>Máquina virtual Always Free con control total del sistema operativo.</p>
+      <h3>Características técnicas</h3>
+      <ul>
+        <li>Oracle Linux 7.9, 1 OCPU y 1 GB de memoria</li>
+        <li>Node.js escuchando en el puerto 3000</li>
+        <li>Acceso por SSH con llaves</li>
+        <li>Firewall y regla de entrada en la VCN</li>
+        <li>Servicio systemd para inicio automático</li>
+      </ul>
+    </section>
+  </div>
+  <div class="flujo" id="flujo">
+    <h2>Flujo de trabajo de este sitio</h2>
+    <ol>
+      <li><b>Rama</b>Se edita en una rama de desarrollo</li>
+      <li><b>Pull request</b>Se revisa y se fusiona en main</li>
+      <li><b>GitHub Actions</b>Se ejecuta el flujo de despliegue</li>
+      <li><b>Azure</b>El sitio queda publicado</li>
+    </ol>
+  </div>
+</main>
+<footer>Práctica de computación en la nube · Autor: [Tu nombre]</footer>
+</body>
+</html>
